@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LNTisNotaTree — hello-world</title>
+  <meta name="description" content="I'm going to change the world!">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8d96a0;
+      --accent: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3rem;
+    }
+    header h1 {
+      margin: 0 0 0.25rem;
+      font-size: 2rem;
+    }
+    header p.tagline {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+    section.repos {
+      margin-top: 3rem;
+    }
+    section.repos h2 {
+      font-size: 1.25rem;
+      margin: 0 0 0.25rem;
+    }
+    section.repos p.subtitle {
+      margin: 0 0 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    ul.repo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+    }
+    ul.repo-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    ul.repo-list a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    ul.repo-list a:hover {
+      text-decoration: underline;
+    }
+    ul.repo-list p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer {
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>hello-world</h1>
+      <p class="tagline">I'm going to change the world!</p>
+    </header>
+
+    <section class="repos">
+      <h2>Latest projects</h2>
+      <p class="subtitle" id="repo-list-subtitle">My four most recently updated public repositories.</p>
+      <!--
+        Static fallback list. This is what visitors see if JavaScript is
+        disabled or the GitHub API can't be reached. When the live data
+        loads successfully, the script below replaces this list.
+      -->
+      <ul class="repo-list" id="repo-list">
+        <li>
+          <a href="https://github.com/LNTisNotaTree/code-review-graph">code-review-graph</a>
+          <p>Local-first code intelligence graph for MCP and CLI.</p>
+        </li>
+        <li>
+          <a href="https://github.com/LNTisNotaTree/jupyter-ai">jupyter-ai</a>
+          <p>A generative AI extension for JupyterLab.</p>
+        </li>
+        <li>
+          <a href="https://github.com/LNTisNotaTree/void">void</a>
+          <p>No description provided.</p>
+        </li>
+        <li>
+          <a href="https://github.com/LNTisNotaTree/jupyterlite">jupyterlite</a>
+          <p>Wasm powered Jupyter running in the browser 💡</p>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>See everything on <a href="https://github.com/LNTisNotaTree">github.com/LNTisNotaTree</a>.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var GITHUB_USER = 'LNTisNotaTree';
+      var REPO_COUNT = 4;
+      var API_URL = 'https://api.github.com/users/' + GITHUB_USER +
+        '/repos?sort=updated&type=owner&per_page=' + REPO_COUNT;
+
+      function renderRepos(repos) {
+        var list = document.getElementById('repo-list');
+        if (!list) return;
+
+        var fragment = document.createDocumentFragment();
+        repos.forEach(function (repo) {
+          var item = document.createElement('li');
+
+          var link = document.createElement('a');
+          link.href = repo.html_url;
+          link.textContent = repo.name;
+          item.appendChild(link);
+
+          var description = document.createElement('p');
+          description.textContent = repo.description || 'No description provided.';
+          item.appendChild(description);
+
+          fragment.appendChild(item);
+        });
+
+        // Only clear the static fallback once the replacement is fully built.
+        list.textContent = '';
+        list.appendChild(fragment);
+      }
+
+      function loadRepos() {
+        fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (response) {
+            if (!response.ok) {
+              throw new Error('GitHub API responded with ' + response.status);
+            }
+            return response.json();
+          })
+          .then(function (repos) {
+            if (!Array.isArray(repos) || repos.length === 0) {
+              throw new Error('GitHub API returned no repositories');
+            }
+            // Unauthenticated /users/:user/repos only returns public repos,
+            // but filter defensively in case that ever changes.
+            var publicRepos = repos.filter(function (repo) {
+              return repo && !repo.private && repo.name && repo.html_url;
+            }).slice(0, REPO_COUNT);
+            if (publicRepos.length === 0) {
+              throw new Error('No public repositories in GitHub API response');
+            }
+            renderRepos(publicRepos);
+          })
+          .catch(function (error) {
+            // Leave the static fallback links untouched.
+            console.warn('Falling back to static repository links:', error);
+          });
+      }
+
+      if (typeof fetch === 'function') {
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', loadRepos);
+        } else {
+          loadRepos();
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
