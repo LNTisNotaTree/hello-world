@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal landing page of LNTisNotaTree — short bio and selected projects.">
+  <title>LNTisNotaTree — Personal Page</title>
+  <style>
+    /* ---------- Design tokens ---------- */
+    :root {
+      --bg: #fafaf8;
+      --surface: #ffffff;
+      --text: #1f2430;
+      --text-muted: #5c6370;
+      --accent: #2f6fed;
+      --accent-soft: #e8effd;
+      --border: #e4e4de;
+      --shadow: 0 1px 2px rgba(20, 24, 35, 0.05), 0 4px 12px rgba(20, 24, 35, 0.06);
+      --radius: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14161c;
+        --surface: #1d2029;
+        --text: #e8eaf0;
+        --text-muted: #9aa1af;
+        --accent: #7aa5f8;
+        --accent-soft: #24304a;
+        --border: #2b2f3a;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    /* ---------- Base ---------- */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 4rem 1.25rem 3rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+
+    /* ---------- Intro / bio ---------- */
+    .intro h1 {
+      margin: 0 0 0.25rem;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      margin: 0 0 1.25rem;
+      font-size: 1.125rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .intro p {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------- Projects ---------- */
+    .projects {
+      margin-top: 3rem;
+    }
+
+    .projects h2 {
+      margin: 0 0 1rem;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .projects ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.875rem;
+    }
+
+    .projects a {
+      display: block;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .projects a:hover,
+    .projects a:focus-visible {
+      text-decoration: none;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .projects .name {
+      display: inline-block;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.125rem;
+    }
+
+    .projects .desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9375rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding-top: 2.5rem;
+      }
+
+      .intro h1 {
+        font-size: 1.625rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro">
+      <h1>LNTisNotaTree</h1>
+      <p class="tagline">I&rsquo;m going to change the world!</p>
+      <p>
+        Hi, I&rsquo;m LNTisNotaTree — a builder and tinkerer exploring how
+        software and AI can make ideas easier to create and share. I spend my
+        time experimenting with developer tools, interactive computing, and
+        anything that turns a curious thought into something real.
+      </p>
+      <p>
+        This page is a small home base for what I&rsquo;m working on. Have a
+        look around, and find more on
+        <a href="https://github.com/LNTisNotaTree">my GitHub profile</a>.
+      </p>
+    </section>
+
+    <section class="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <!-- To add a project: copy one <li> block and edit the link, name, and description. -->
+      <ul>
+        <li>
+          <a href="https://github.com/LNTisNotaTree/hello-world">
+            <span class="name">hello-world</span>
+            <p class="desc">Where it all starts — this site and my first steps in the open.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/LNTisNotaTree/jupyter-ai">
+            <span class="name">jupyter-ai</span>
+            <p class="desc">Exploring generative AI inside JupyterLab notebooks.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/LNTisNotaTree/manim">
+            <span class="name">manim</span>
+            <p class="desc">Experimenting with an animation engine for explanatory math videos.</p>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/LNTisNotaTree?tab=repositories">
+            <span class="name">Everything else</span>
+            <p class="desc">Browse all my repositories and works in progress on GitHub.</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 LNTisNotaTree &middot; Built with plain HTML &amp; CSS.</p>
+    </footer>
+  </main>
+</body>
+</html>
