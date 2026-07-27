@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title">hello-world — I'm going to change the world!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 60%, #0f172a 100%);
+      color: #e2e8f0;
+    }
+
+    header {
+      display: flex;
+      justify-content: flex-end;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      border: 1px solid #475569;
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .lang-switcher button {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.875rem;
+      padding: 0.4rem 1rem;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .lang-switcher button:hover {
+      color: #e2e8f0;
+    }
+
+    .lang-switcher button[aria-pressed="true"] {
+      background: #e2e8f0;
+      color: #0f172a;
+      cursor: default;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      border: 1px solid #7dd3fc55;
+      border-radius: 9999px;
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 4rem);
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+    }
+
+    .tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: #94a3b8;
+      max-width: 36rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 0.85rem 2rem;
+      border-radius: 9999px;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .cta:hover {
+      background: #7dd3fc;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="lang-switcher" aria-label="Language">
+      <button type="button" id="lang-en" lang="en" aria-pressed="true">English</button>
+      <button type="button" id="lang-zh" lang="zh-CN" aria-pressed="false">中文</button>
+    </nav>
+  </header>
+
+  <main>
+    <span class="badge" data-i18n="badge">hello-world</span>
+    <h1 data-i18n="heading">I'm going to change the world!</h1>
+    <p class="tagline" data-i18n="tagline">A small project with a big dream. Follow along as it grows.</p>
+    <a class="cta" href="https://github.com/LNTisNotaTree/hello-world" data-i18n="cta">View on GitHub</a>
+  </main>
+
+  <footer>
+    <p data-i18n="footer">Made with curiosity.</p>
+  </footer>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'hello-world-lang';
+
+      var translations = {
+        en: {
+          title: "hello-world — I'm going to change the world!",
+          badge: 'hello-world',
+          heading: "I'm going to change the world!",
+          tagline: 'A small project with a big dream. Follow along as it grows.',
+          cta: 'View on GitHub',
+          footer: 'Made with curiosity.'
+        },
+        zh: {
+          title: 'hello-world — 我要改变世界！',
+          badge: 'hello-world',
+          heading: '我要改变世界！',
+          tagline: '一个怀揣远大梦想的小项目，欢迎见证它的成长。',
+          cta: '在 GitHub 上查看',
+          footer: '用好奇心制作。'
+        }
+      };
+
+      function getSavedLang() {
+        try {
+          return localStorage.getItem(STORAGE_KEY);
+        } catch (e) {
+          return null; // storage unavailable (e.g. blocked); fall back gracefully
+        }
+      }
+
+      function saveLang(lang) {
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {
+          // storage unavailable; switching still works for this visit
+        }
+      }
+
+      function detectLang() {
+        var saved = getSavedLang();
+        if (saved && translations[saved]) {
+          return saved;
+        }
+        var browserLang = (navigator.language || '').toLowerCase();
+        return browserLang.indexOf('zh') === 0 ? 'zh' : 'en';
+      }
+
+      function applyLang(lang) {
+        var strings = translations[lang];
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (strings[key] !== undefined) {
+            nodes[i].textContent = strings[key];
+          }
+        }
+        document.title = strings.title;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('lang-en').setAttribute('aria-pressed', String(lang === 'en'));
+        document.getElementById('lang-zh').setAttribute('aria-pressed', String(lang === 'zh'));
+      }
+
+      function setLang(lang) {
+        applyLang(lang);
+        saveLang(lang);
+      }
+
+      document.getElementById('lang-en').addEventListener('click', function () {
+        setLang('en');
+      });
+      document.getElementById('lang-zh').addEventListener('click', function () {
+        setLang('zh');
+      });
+
+      applyLang(detectLang());
+    })();
+  </script>
+</body>
+</html>
